@@ -1,0 +1,17 @@
+{
+  "zones":[
+    {"id":"pump","cidr":"192.0.2.0/25"},
+    {"id":"visitor","cidr":"192.0.2.128/25"},
+    {"id":"staff","cidr":"198.51.100.0/24"}
+  ],
+  "services":[
+    {"id":"alarm","protocol":"udp","port":3001},
+    {"id":"monitor","protocol":"tcp","port":8443}
+  ],
+  "paths":[
+    {"from":"pump","to":"staff","via":["field","office"]},
+    {"from":"staff","to":"pump","via":["office","field"]},
+    {"from":"visitor","to":"pump","via":["office","field"]}
+  ],
+  "essential":[{"from":"pump","to":"staff","service":"alarm"}]
+}
